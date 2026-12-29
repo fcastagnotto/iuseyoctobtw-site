@@ -192,7 +192,9 @@ h2{font:700 var(--t-h2)/1.15 var(--sans);letter-spacing:-.02em;margin:0 0 var(--
 .pcap b{display:block;font:600 var(--t-body)/1.3 var(--sans)}
 .pcap small{font:400 var(--t-label)/1.5 var(--mono);color:var(--mute)}
 
-#privacy .privbody{max-width:68ch}
+#privacy summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font:inherit}
+#privacy summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#privacy .privbody{max-width:68ch;padding-bottom:var(--s-4)}
 #privacy h3{font:700 var(--t-small,14px)/1.4 var(--sans);margin:var(--s-4) 0 var(--s-1);color:var(--ink)}
 #privacy p{margin:0;color:var(--mute)}
 footer a{color:var(--accent);display:inline-flex;align-items:center;min-height:44px}
@@ -255,7 +257,7 @@ footer{margin-top:var(--s-7);border-top:1px solid var(--line);padding:var(--s-5)
           <p class="hint" id="stripcap"></p>
         </div>
       </div>
-      <img class="logo" src="files/Iuseyoctobtw_logo.png" width="240" height="240" alt="I use Yocto btw: a penguin wearing headphones" fetchpriority="high">
+      <picture><source srcset="files/Iuseyoctobtw_logo_480.avif" type="image/avif"><img class="logo" src="files/Iuseyoctobtw_logo.png" width="240" height="240" alt="I use Yocto btw: a penguin wearing headphones" fetchpriority="high"></picture>
     </div>
     <section class="bake" aria-hidden="true">
       <p class="cap" data-i18n="bake_cap"></p>
@@ -295,9 +297,9 @@ footer{margin-top:var(--s-7);border-top:1px solid var(--line);padding:var(--s-5)
           <div class="pimg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shirt"/></svg><img src="files/t-shirt.avif" alt="" width="260" height="260" loading="lazy" onerror="this.remove()"></div>
           <div class="pcap"><b data-i18n="tee_t"></b><small>$25.80 · Sticker Mule Italia</small></div>
         </a>
-        <a class="prod" href="https://stickerapp.it/checkout?preview&amp;cart-id=7a653031-2dba-46a4-a8bb-e1046190c21a&amp;cart-version=9ad6b8c8-4536-4130-b733-cee053012496">
+        <a class="prod" href="https://www.stickermule.com/it/iuseyoctobtw">
           <div class="pimg"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sticker"/></svg><img src="files/sticker.avif" alt="" width="260" height="260" loading="lazy" onerror="this.remove()"></div>
-          <div class="pcap"><b data-i18n="st_t"></b><small>StickerApp</small></div>
+          <div class="pcap"><b data-i18n="st_t"></b><small>Sticker Mule Italia</small></div>
         </a>
       </div>
     </section>
@@ -308,13 +310,15 @@ footer{margin-top:var(--s-7);border-top:1px solid var(--line);padding:var(--s-5)
       <p><a href="https://fcastagnotto.github.io"><svg class="ico" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>fcastagnotto.github.io</a></p>
     </section>
 
-    <section id="privacy" aria-labelledby="h-priv">
-      <h2 id="h-priv" data-i18n="h_priv"></h2>
-      <div id="privbody" class="privbody"></div>
-    </section>
   </main>
 
-  <footer><span data-i18n="footer"></span> <a href="#privacy" data-i18n="nav_priv"></a></footer>
+  <footer>
+    <p data-i18n="footer" style="margin:0"></p>
+    <details id="privacy" class="privdet">
+      <summary data-i18n="h_priv"></summary>
+      <div id="privbody" class="privbody"></div>
+    </details>
+  </footer>
 </div>
 
 <div id="player" role="region" data-i18n-aria="p_label">
@@ -376,7 +380,7 @@ footer{margin-top:var(--s-7);border-top:1px solid var(--line);padding:var(--s-5)
     en:{
       title:"I use Yocto btw – podcast on embedded Linux and Yocto",
       desc:"A podcast about Linux and open source, embedded Linux and Yocto. Episodes in Italian and English.",
-      skip:"Skip to episodes", nav_priv:"Privacy", h_priv:"Privacy", priv:[{h:"Who is responsible",p:"Francesco Castagnotto, host of the podcast. To ask anything about your data, write through the LinkedIn page of the podcast."},{h:"What this site stores",p:"No cookies, no analytics, no advertising, no forms and no accounts. The only thing saved is your language choice (EN or IT), in your browser’s local storage. It never leaves your device and you can delete it from your browser settings."},{h:"What your browser requests",p:"The page is served by its host, which keeps ordinary technical logs, IP address included. To list the episodes, your browser reads the podcast’s RSS feed from Spotify’s servers (Anchor). When you press play, the audio comes from the podcast host’s servers. Those services receive your IP address and browser data. This is needed to show the list and play what you asked for."},{h:"Fonts and images",p:"Fonts and the logo are served by this site itself. No font or image is loaded from third parties."},{h:"Links to other services",p:"Spotify, Apple Podcasts, Linktree, Sticker Mule, StickerApp, LinkedIn, Matrix and GitHub have their own privacy policies, which apply once you open them."},{h:"Your rights",p:"You can ask to access, correct or delete your data, and to object to its processing, as provided by the GDPR (articles 15 to 22). You can also complain to the Italian data protection authority (Garante per la protezione dei dati personali)."}], nav_ep:"Episodes", nav_listen:"Listen", nav_merch:"Merch",
+      skip:"Skip to episodes", nav_priv:"Privacy", h_priv:"Privacy", priv:[{h:"Who is responsible",p:"Francesco Castagnotto, host of the podcast. To ask anything about your data, write through the LinkedIn page of the podcast."},{h:"What this site stores",p:"No cookies, no analytics, no advertising, no forms and no accounts. The only thing saved is your language choice (EN or IT), in your browser’s local storage. It never leaves your device and you can delete it from your browser settings."},{h:"What your browser requests",p:"The page is served by its host, which keeps ordinary technical logs, IP address included. To list the episodes, your browser reads the podcast’s RSS feed from Spotify’s servers (Anchor). When you press play, the audio comes from the podcast host’s servers. Those services receive your IP address and browser data. This is needed to show the list and play what you asked for."},{h:"Fonts and images",p:"Fonts and the logo are served by this site itself. No font or image is loaded from third parties."},{h:"Links to other services",p:"Spotify, Apple Podcasts, Linktree, Sticker Mule, LinkedIn, Matrix and GitHub have their own privacy policies, which apply once you open them."},{h:"Your rights",p:"You can ask to access, correct or delete your data, and to object to its processing, as provided by the GDPR (articles 15 to 22). You can also complain to the Italian data protection authority (Garante per la protezione dei dati personali)."}], nav_ep:"Episodes", nav_listen:"Listen", nav_merch:"Merch",
       lead:"A podcast about Linux and open source, embedded Linux and, of course, Yocto. Episodes in Italian and English.",
       hero_play:"Play latest episode", hero_all:"All episodes",
       h_ep:"Episodes", f_all:"All", filter_label:"Filter episodes by language",
@@ -481,7 +485,7 @@ footer{margin-top:var(--s-7);border-top:1px solid var(--line);padding:var(--s-5)
     it:{
       title:"I use Yocto btw – il podcast su Linux embedded e Yocto",
       desc:"Podcast su Linux e open source, Linux embedded e Yocto. Puntate in italiano e in inglese.",
-      skip:"Vai alle puntate", nav_priv:"Privacy", h_priv:"Privacy", priv:[{h:"Chi è il responsabile",p:"Francesco Castagnotto, conduttore del podcast. Per qualsiasi richiesta sui tuoi dati scrivi tramite la pagina LinkedIn del podcast."},{h:"Cosa salva questo sito",p:"Nessun cookie, nessuna analisi statistica, nessuna pubblicità, nessun modulo e nessun account. L’unica cosa salvata è la scelta della lingua (EN o IT), nella memoria locale del browser. Non lascia mai il tuo dispositivo e puoi cancellarla dalle impostazioni del browser."},{h:"Cosa richiede il tuo browser",p:"La pagina è servita dal suo hosting, che tiene i normali log tecnici, indirizzo IP compreso. Per elencare le puntate il tuo browser legge il feed RSS del podcast dai server di Spotify (Anchor). Quando premi play, l’audio arriva dai server dell’hosting del podcast. Questi servizi ricevono il tuo indirizzo IP e i dati del browser. Serve per mostrare l’elenco e riprodurre ciò che hai chiesto."},{h:"Font e immagini",p:"I font e il logo sono serviti da questo sito. Nessun font o immagine è caricato da terzi."},{h:"Link ad altri servizi",p:"Spotify, Apple Podcasts, Linktree, Sticker Mule, StickerApp, LinkedIn, Matrix e GitHub hanno le proprie informative privacy, che valgono una volta aperti."},{h:"I tuoi diritti",p:"Puoi chiedere accesso, rettifica o cancellazione dei tuoi dati e opporti al trattamento, come previsto dal GDPR (articoli da 15 a 22). Puoi anche presentare reclamo al Garante per la protezione dei dati personali."}], nav_ep:"Puntate", nav_listen:"Ascolta", nav_merch:"Merch",
+      skip:"Vai alle puntate", nav_priv:"Privacy", h_priv:"Privacy", priv:[{h:"Chi è il responsabile",p:"Francesco Castagnotto, conduttore del podcast. Per qualsiasi richiesta sui tuoi dati scrivi tramite la pagina LinkedIn del podcast."},{h:"Cosa salva questo sito",p:"Nessun cookie, nessuna analisi statistica, nessuna pubblicità, nessun modulo e nessun account. L’unica cosa salvata è la scelta della lingua (EN o IT), nella memoria locale del browser. Non lascia mai il tuo dispositivo e puoi cancellarla dalle impostazioni del browser."},{h:"Cosa richiede il tuo browser",p:"La pagina è servita dal suo hosting, che tiene i normali log tecnici, indirizzo IP compreso. Per elencare le puntate il tuo browser legge il feed RSS del podcast dai server di Spotify (Anchor). Quando premi play, l’audio arriva dai server dell’hosting del podcast. Questi servizi ricevono il tuo indirizzo IP e i dati del browser. Serve per mostrare l’elenco e riprodurre ciò che hai chiesto."},{h:"Font e immagini",p:"I font e il logo sono serviti da questo sito. Nessun font o immagine è caricato da terzi."},{h:"Link ad altri servizi",p:"Spotify, Apple Podcasts, Linktree, Sticker Mule, LinkedIn, Matrix e GitHub hanno le proprie informative privacy, che valgono una volta aperti."},{h:"I tuoi diritti",p:"Puoi chiedere accesso, rettifica o cancellazione dei tuoi dati e opporti al trattamento, come previsto dal GDPR (articoli da 15 a 22). Puoi anche presentare reclamo al Garante per la protezione dei dati personali."}], nav_ep:"Puntate", nav_listen:"Ascolta", nav_merch:"Merch",
       lead:"Il podcast su Linux e open source, su Linux embedded e, ovviamente, su Yocto. Puntate in italiano e in inglese.",
       hero_play:"Ascolta l’ultima puntata", hero_all:"Tutte le puntate",
       h_ep:"Puntate", f_all:"Tutte", filter_label:"Filtra le puntate per lingua",
@@ -648,6 +652,8 @@ footer{margin-top:var(--s-7);border-top:1px solid var(--line);padding:var(--s-5)
   }
 
 
+  function openPriv(){var d=$("privacy"); if(d&&location.hash==="#privacy"){d.open=true; d.scrollIntoView()}}
+  window.addEventListener("hashchange",openPriv); openPriv();
   function renderPriv(){
     var c=$("privbody"); if(!c) return; c.textContent="";
     T[lang].priv.forEach(function(b){var h=document.createElement("h3"); h.textContent=b.h; var p=document.createElement("p"); p.textContent=b.p; c.appendChild(h); c.appendChild(p)});
